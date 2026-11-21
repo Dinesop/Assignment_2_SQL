@@ -1,0 +1,58 @@
+﻿# Tekniska krav
+Du ska använda EF Core Code First. 
+ - [x] Skapa en entitetsklass WeatherDataPoint med fält för: 
+	 - [x] Id
+	 - [x] StationName 
+	 - [x] Timestamp
+	 - [x] Temperature
+	 - [x] Humidity 
+	 - [x] DataSource (t.ex. "CSV-File", "JSON-File" eller "API"). • 
+ - [ ] Databasen ska sättas upp och versionshanteras med EF Core Migrations. 
+ - [ ] Alla migrationsfiler ska ligga med i ditt GitHub-repository. 
+ - [ ] Anslutningssträngen (Connection String) ska ligga i appsettings.json.
+ - [ ] Applikationen ska kunna läsa in extern mätdata från två olika källor:
+	 - [ ] **Du får en fil med 200 rader mätdata.** 
+	       Filen simulerar en billig dataloggare och 7 % av raderna är korrupta (felaktiga datum, text istället för siffror, kommatecken som decimalseparator, saknade fält eller extrema mätfel). 
+		- [ ] Din kod måste validera varje rad defensivt med TryParse och rimlighetskontroller. 
+		- [ ] Korrupta rader ska förkastas och loggas som fel – applikationen får inte krascha.
+		- [ ] Krav på Fel-loggning (G & VG): Varje gång programmet stöter på en rad i filen som förkastas på grund av valideringsfel, ska den råa textraden dumpas till en lokal textfil som heter bad_data.log. Tips: Om filen redan finns när importen startar ska den rensas/skrivas över så att endast den senaste importens fel loggas.
+	- [ ] **Du ska hämta aktuell väderdata via HTTP.** 
+	      API-Leverantör: Vi använder den öppna vädertjänsten Open-Meteo (hemsida: open-meteo.com). Tjänsten är helt gratis och kräver ingen APInyckel.
+	      Fungerande API-länk (Göteborg): https://api.openmeteo.com/v1/forecast?latitude=57.6832&longitude=11.9511&hourly=temperature_2m,relative_humidity_2m 
+	      Dokumentation: Fullständig parameterbeskrivning finns att läsa på openmeteo.com/en/docs. 
+	      Hantering av API-svar: API:et returnerar ett JSON-objekt. Du ska navigera in i svaret, hämta aktuella värden och spara dem i din databas.
+	      Ops-krav: API-anropet måste ligga i en try-catch som hanterar eventuella nätverksfel (t.ex. om servern är nere eller internet saknas) utan att applikationen dör.
+	
+- [ ] **Förhindra dubbletter (Dev):**
+      Innan en datapunkt sparas till databasen (oavsett om den kommer från fil eller API) måste ditt program kontrollera om en mätning för exakt samma StationName och Timestamp redan existerar. Om den finns ska den inte sparas igen.
+- [ ] **Applikationen är en konsolapplikation:**
+      För att få ett professionellt och lätthanterligt gränssnitt ska du installera och använda NuGet-paketet Spectre.Console.
+- [ ] **Interaktiv meny:** 
+      När programmet startar ska användaren mötas av en interaktiv meny (förslagsvis SelectionPrompt från Spectre.Console) med följande val:
+	- [ ] Importera historisk data från fil: Läser in filen, validerar datan, hoppar över dubbletter och sparar i databasen. Visar en sammanfattning: "X rader importerade, Y rader förkastade på grund av fel".
+	- [ ] Hämta live-data från API: Gör ett live-anrop till Open-Meteo, sparar mätningen och skriver ut resultatet på skärmen.
+	- [ ] Visa väderstatistik (Filtrering/Sökning): Programmet ska presentera sparad data i en snygg Table från Spectre.Console utifrån användarens val: • Visa en lista över alla unika mätstationer som finns lagrade. • Låta användaren välja en mätstation och visa alla dess mätningar sorterade efter tidstämpel. • Visa mätstationens högsta, lägsta och genomsnittliga temperatur (Tips: Använd LINQ-metoder som .Max(), .Min(), .Average()).
+	- [ ] Avsluta
+## För G
+För att erhålla betyget Godkänt ska du uppfylla samtliga tekniska grundkrav i instruktionen med hjälp av en fungerande, synkron kodstruktur (det vill säga vanliga metoder utan krav på async/await). Det innebär att du har visat grundläggande färdigheter och kunskaper inom följande områden:
+ - [ ] **Entity Framework Core:** Applikationen använder EF Core Code First med en fungerande DbContext och tillhörande modell.
+ - [ ] **Migrations:** Projektet innehåller en Migrations/-mapp, vilket bevisar att databasscheman har genererats via EF Core-verktyg.
+ - [ ] **Robust filinläsning (CSV eller JSON):** Applikationen kan läsa in den medföljande datafilen. Koden använder defensiva fältkontroller (TryParse) så jag att uppenbart korrupta rader hoppas över och loggas utan att hela applikationen kraschar.
+ - [ ] **Felloggning:** Applikationen skapar en bad_data.log efter körning som innehåller exakt 14 rader. Detta visar att alla trasiga rader har fångats upp och hanterats.
+ - [ ] **API-integration:** Programmet gör ett lyckat anrop till Open-Meteo API med hjälp av HttpClient och sparar mätdata i databasen.
+ - [ ] **Felhantering (Ops):** API-anropet och filinläsningen är inkapslade i try-catchblock så att programmet varnar användaren istället för att krascha vid externa fel (t.ex. vid nätverksproblem).
+ - [ ] **Dubbletthantering:** Koden kontrollerar mot databasen innan den sparar, så att exakt samma mätstation med samma tidstämpel inte lagras flera gånger.
+ - [ ] **Användargränssnitt:** Applikationen har en fungerande meny i konsolen där användaren kan navigera mellan funktionerna.
+ - [ ] **Konfiguration:** Anslutningssträngen ligger i appsettings.json och hårdkodas inte som en ren textsträng i C#-klasserna.
+## För VG
+För att erhålla betyget Väl Godkänt ska du uppfylla samtliga krav för Godkänt, samt uppvisa en djupare arkitektonisk förståelse för prestanda, dataintegritet, asynkron utveckling samt molndriftsättning (Ops):
+ - [ ] **Molnbaserad Databashantering (Ops/Sec):** Applikationen ska ha konfigurerats för att kunna köras mot en riktig molndatabas (t.ex. Azure SQL Database). I ditt GitHub-repository ska det framgå att du har förberett applikationen för produktion genom att tillhandahålla en fungerande anslutningssträng till molnet i din konfiguration (t.ex. i en separat appsettings.Production.json eller kommentar). Din tabellstruktur ska framgångsrikt ha migrerats upp till molnet via EF Core. Observera dock att endast databasen behöver ligga i molnet. Inte applikationen. (Det är svårt att köra konsolapplikationer på Azure.) Det enda som behöver justeras i applikationen är anslutningssträngen.
+ - [ ] **Felloggning:** Applikationen skapar en bad_data.log som innehåller exakt 9 rader. Detta bevisar att koden framgångsrikt har lyckats tvätta och rädda de 5 rader som innehöll kommatecken istället för punkt.
+ - [ ] **Asynkron trådhantering (Dev/Ops):** Koden använder asynkron programmering genomgående med async och await för all I/O- och databashantering (t.ex. ReadLinesAsync(), GetAsync(), AddAsync() och SaveChangesAsync()). Detta är ett krav för VG eftersom latensen (fördröjningen) blir betydligt högre när applikationen pratar med en databas i molnet än när den körs lokalt.
+ - [ ] **Avancerad datavalidering & Rimlighetskontroll (Sec):** Utöver att bara stoppa formateringsfel, hanterar koden mer subtila fel i datafilen: 
+	 - [ ] Den hanterar och korrigerar regionala skillnader i talformat (ersätter kommatecken med punkt så att parsing till decimaltal blir korrekt).
+	 - [ ] Den utför logiska rimlighetskontroller (t.ex. att temperaturer som 999.9 förkastas som ett felaktigt sensorvärde).
+	 - [ ] Den kontrollerar fält som inte får vara tomma (såsom StationName) innan data skickas till databasen, vilket skyddar mot databasfel (DbUpdateException).
+- [ ] **Professionellt gränssnitt med Spectre.Console:** Det interaktiva gränssnittet är välpolerat. Menyn styrs helt med piltangenterna via Spectre.Consoles SelectionPrompt. All data och statistik (Max, Min, Medel) presenteras i en snygg, formaterad Table från Spectre.Console med tydliga kolumner, färger och ramar.
+- [ ] **Struktur och Separation of Concerns:** Koden är inte skriven som ett enda långt skript i Main-metoden. Logiken för databasåtkomst, filhantering och API-anrop är prydligt uppdelad i egna metoder eller klasser.
+- [ ] **Skärmdump** i din README.md som visar att dina tabeller ligger uppe och har migrerats till din molndatabas (t.ex. en bild inifrån Visual Studios SQL Server Object Explorer eller molnportalen)
