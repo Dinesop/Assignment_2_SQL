@@ -6,7 +6,7 @@ using System.Text;
 
 namespace WeatherData.Data
 {
-    public class CsvDataImporter
+    public class CsvDataImporter (WeatherDataPointDbContext _db)
     {
         public void ImportFromCsvFile(string filePath)
         {
@@ -82,8 +82,9 @@ namespace WeatherData.Data
                     DataSource = ".csv"
                 });
             }
-            //_db.Vehicles.AddRange(weatherDataPoints);
-            //_db.SaveChanges();
+
+            _db.WeatherDataPoints.AddRange(weatherDataPoints);
+            _db.SaveChanges();
 
             Console.WriteLine();
             Console.WriteLine($"Import klar! Godkända: {weatherDataPoints.Count} | Avvisade: {errors.Count}");
