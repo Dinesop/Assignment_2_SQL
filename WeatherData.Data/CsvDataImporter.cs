@@ -91,6 +91,9 @@ namespace WeatherData.Data
             {
                 Console.WriteLine(item);
             }
+            // Write to log file. 
+            FileHandling.WriteListToTxtFile("bad_data.log", errors);
+
         }
     }
 }

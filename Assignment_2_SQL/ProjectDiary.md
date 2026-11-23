@@ -12,4 +12,8 @@ Vill vi ha en två stegs deserialiserare kanske?
 Okay it is working but it's crashing out on the faulty values!
 
 ## 21/11
-Keep on fighting the json deserializer
+Keep on fighting the json deserializer, gave up and tried a csv importer instead. Had it working within an hour. 
+
+## 23/11
+Started looking at the menu, I would like to get it done with an enum just to learn a bit more how to use those.
+Okay, we're pausing the enum project, I have a menu and that will be good enough for now. 

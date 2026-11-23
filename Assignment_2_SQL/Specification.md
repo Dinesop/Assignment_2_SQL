@@ -7,25 +7,24 @@ Du ska använda EF Core Code First.
 	 - [x] Temperature
 	 - [x] Humidity 
 	 - [x] DataSource (t.ex. "CSV-File", "JSON-File" eller "API"). • 
- - [ ] Databasen ska sättas upp och versionshanteras med EF Core Migrations. 
+ - [x] Databasen ska sättas upp och versionshanteras med EF Core Migrations. 
  - [ ] Alla migrationsfiler ska ligga med i ditt GitHub-repository. 
  - [ ] Anslutningssträngen (Connection String) ska ligga i appsettings.json.
  - [ ] Applikationen ska kunna läsa in extern mätdata från två olika källor:
-	 - [ ] **Du får en fil med 200 rader mätdata.** 
+	 - [x] **Du får en fil med 200 rader mätdata.** 
 	       Filen simulerar en billig dataloggare och 7 % av raderna är korrupta (felaktiga datum, text istället för siffror, kommatecken som decimalseparator, saknade fält eller extrema mätfel). 
-		- [ ] Din kod måste validera varje rad defensivt med TryParse och rimlighetskontroller. 
-		- [ ] Korrupta rader ska förkastas och loggas som fel – applikationen får inte krascha.
-		- [ ] Krav på Fel-loggning (G & VG): Varje gång programmet stöter på en rad i filen som förkastas på grund av valideringsfel, ska den råa textraden dumpas till en lokal textfil som heter bad_data.log. Tips: Om filen redan finns när importen startar ska den rensas/skrivas över så att endast den senaste importens fel loggas.
+		- [x] Din kod måste validera varje rad defensivt med TryParse och rimlighetskontroller. 
+		- [x] Korrupta rader ska förkastas och loggas som fel – applikationen får inte krascha.
+		- [x] Krav på Fel-loggning (G & VG): Varje gång programmet stöter på en rad i filen som förkastas på grund av valideringsfel, ska den råa textraden dumpas till en lokal textfil som heter bad_data.log. Tips: Om filen redan finns när importen startar ska den rensas/skrivas över så att endast den senaste importens fel loggas.
 	- [ ] **Du ska hämta aktuell väderdata via HTTP.** 
 	      API-Leverantör: Vi använder den öppna vädertjänsten Open-Meteo (hemsida: open-meteo.com). Tjänsten är helt gratis och kräver ingen APInyckel.
 	      Fungerande API-länk (Göteborg): https://api.openmeteo.com/v1/forecast?latitude=57.6832&longitude=11.9511&hourly=temperature_2m,relative_humidity_2m 
 	      Dokumentation: Fullständig parameterbeskrivning finns att läsa på openmeteo.com/en/docs. 
 	      Hantering av API-svar: API:et returnerar ett JSON-objekt. Du ska navigera in i svaret, hämta aktuella värden och spara dem i din databas.
 	      Ops-krav: API-anropet måste ligga i en try-catch som hanterar eventuella nätverksfel (t.ex. om servern är nere eller internet saknas) utan att applikationen dör.
-	
 - [ ] **Förhindra dubbletter (Dev):**
       Innan en datapunkt sparas till databasen (oavsett om den kommer från fil eller API) måste ditt program kontrollera om en mätning för exakt samma StationName och Timestamp redan existerar. Om den finns ska den inte sparas igen.
-- [ ] **Applikationen är en konsolapplikation:**
+- [x] **Applikationen är en konsolapplikation:**
       För att få ett professionellt och lätthanterligt gränssnitt ska du installera och använda NuGet-paketet Spectre.Console.
 - [ ] **Interaktiv meny:** 
       När programmet startar ska användaren mötas av en interaktiv meny (förslagsvis SelectionPrompt från Spectre.Console) med följande val:
