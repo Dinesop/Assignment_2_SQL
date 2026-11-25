@@ -1,5 +1,6 @@
 <Solution>
   <Project Path="Assignment_2_SQL/WeatherData.ConsoleApp.csproj" />
+  <Project Path="WeatherData.Api/WeatherData.Api.csproj" Id="866d7a0e-a0be-4bba-82e9-56bd9a93d9c5" />
   <Project Path="WeatherData.Core/WeatherData.Core.csproj" Id="2b889811-6940-431d-9c52-2eb91a38acbd" />
   <Project Path="WeatherData.Data/WeatherData.Data.csproj" Id="b0449307-cfc0-4971-8254-afb707d92956" />
 </Solution>

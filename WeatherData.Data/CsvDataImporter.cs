@@ -11,9 +11,11 @@ namespace WeatherData.Data
         public void ImportFromCsvFile(string filePath)
         {
             var lines = File.ReadAllLines(filePath);
-            //var existingRegNumbers = _db.Vehicles
-            //    .Select(v => v.RegistrationNumber.ToUpper())
-            //    .ToHashSet();
+
+            var existingReading = _db.WeatherDataPoints
+                .AsEnumerable()
+                .Select(w => (w.StationName.ToUpper(), w.Timestamp))
+                .ToHashSet();
 
             var seenInFile = new HashSet<string>();
             var weatherDataPoints = new List<WeatherDataPoint>();
@@ -42,20 +44,20 @@ namespace WeatherData.Data
                     continue;
                 }
 
-                //// TODO Validera dubbletter
-                //if (existingRegNumbers.Contains(regNr) || !seenInFile.Add(regNr))
-                //{
-                //    errors.Add($"Rad {rowNumber}: Regnr finns redan: {regNr}");
-                //    continue;
-                //}
-
                 // Validera Timestamp
                 if (!DateTime.TryParse(rawTimeStamp, out DateTime timeStamp))
                 {
                     errors.Add($"Rad {rowNumber}: Ogiltlig tidsstämpel: {rawTimeStamp}");
                     continue;
                 }
-                
+
+                // TODO Validera dubbletter - EXECUTE ASYNC relevant?
+                if (existingReading.Contains((stationName.ToUpper(), timeStamp)))
+                {
+                    errors.Add($"Rad {rowNumber}: Läsningen från station {stationName} vid tidpunkt {rawTimeStamp} finns redan.");
+                    continue;
+                }
+
                 // Validera Temperature
                 if (!double.TryParse(rawTemperature, NumberStyles.Number, CultureInfo.InvariantCulture, out double temperature))
                 {
@@ -70,7 +72,7 @@ namespace WeatherData.Data
                     continue;
                 }
 
-                // 14-9 fällan: InvariantCulture krävs för decimalpunkt
+
 
                 // Kommer vi hit så är raden juste
                 weatherDataPoints.Add(new WeatherDataPoint

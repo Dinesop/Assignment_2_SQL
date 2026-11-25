@@ -18,3 +18,9 @@ Keep on fighting the json deserializer, gave up and tried a csv importer instead
 Started looking at the menu, I would like to get it done with an enum just to learn a bit more how to use those.
 Okay, we're pausing the enum project, I have a menu and that will be good enough for now. 
 I got the SQL server setup and migrations rolled out. 
+
+## 24/11
+Messy day with a lot going on. I got some stuff done, with the API setup... and tried to fix the dublicate handling but didn't succeed.
+
+## 25/11 
+Fixed the duplicate issue and added a way to clear the database. 
