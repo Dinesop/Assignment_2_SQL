@@ -34,3 +34,7 @@ I talked to Stig and by deleting the whole database, not just the table, I got t
 ## 28/11
 Started tackling the API, and it works with the appsetting.json and UserSecrets but when changing the connectionstring I do not get an error. 
 Also setting up Azure. 
+
+## 29/11
+Got all my ducks in a row and wrapped it up. Still need to get the Azure duck in line but everything else is in order and ready to go. Everything seem to be working to. 
+"Professionellt gränssnitt med Spectre.Console" is very open for interpretation but it is something at least. 

@@ -11,24 +11,56 @@ namespace WeatherData.Data
     {
         public void ImportFromCsvFile(string filePath)
         {
+            // Read the file
+            string[] lines = Array.Empty<string>();
+            try
+            {
+                lines = File.ReadAllLines(filePath);
+            }
+            catch (FileNotFoundException ex)
+            {
+                Console.WriteLine($"File not found: {ex.Message}");
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+                Console.WriteLine($"Permission denied reading file: {ex.Message}");
+            }
+            catch (IOException ex)
+            {
+                // Catches locked files or general I/O errors
+                Console.WriteLine($"Error reading file: {ex.Message}");
+            }
 
-        var lines = File.ReadAllLines(filePath);
-
-            var existingReading = _db.WeatherDataPoints
-                .AsEnumerable()
-                .Select(w => (w.StationName.ToUpper(), w.Timestamp))
-                .ToHashSet();
+            // Grab existing readings
+            var existingReading = new HashSet<(string?, DateTime)>();
+            try
+            {
+                existingReading = _db.WeatherDataPoints
+                       .AsEnumerable()
+                       .Select(w => (w.StationName.ToUpper(), w.Timestamp))
+                       .ToHashSet();
+            }
+            catch (InvalidOperationException ex)
+            {
+                Console.WriteLine($"Database query error: {ex.Message}");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Failed to load existing weather readings: {ex.Message}");
+                throw;
+            }
+            
 
             var seenInFile = new HashSet<(string, DateTime)>();
             var weatherDataPoints = new List<WeatherDataPoint>();
             var errors = new List<string>();
             var errorsRawLines = new List<string>();
 
-            ////Börja på index 1 för att hoppa över rubrik raden
+            //Börja på index 1 för att hoppa över rubrik raden
             for (int i = 1; i < lines.Length; i++)
             {
                 int rowNumber = i + 1;
-                var parts = lines[i].Split('\t'); // Splittar på backslash t = tab tecken
+                var parts = lines[i].Split('\t');
                 if (parts.Length < 4)
                 {
                     errors.Add($"Rad {rowNumber}: För få kolumner");

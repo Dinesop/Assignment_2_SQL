@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
+using WeatherData.Core;
 using WeatherData.Data;
 
 namespace WeatherData.ConsoleApp
@@ -17,7 +18,7 @@ namespace WeatherData.ConsoleApp
             return choice;
         }
 
-        public static void MenuChoice(WeatherDataPointDbContext _db)
+        public static async Task MenuChoiceAsync(WeatherDataPointDbContext _db)
         {
             bool powerSwitch = true;
             while (powerSwitch)
@@ -26,15 +27,16 @@ namespace WeatherData.ConsoleApp
                 switch (menuChoice)
                 {
                     case "Import Historical Data":
-                        // IMPORT FROM CSV
                         CsvDataImporter importer = new CsvDataImporter(_db);
                         importer.ImportFromCsvFile("weather_data.csv");
                         break;
 
                     case "Live Weather API":
+                        await WeatherService.CheckWeather(_db);
                         break;
 
                     case "Weather Statistics":
+                        await WeatherStatistics.StationStatistics(_db);
                         break;
 
                     case "Exit":
