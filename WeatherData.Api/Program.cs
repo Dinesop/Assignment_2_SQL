@@ -1,8 +1,21 @@
+using static System.Net.WebRequestMethods;
+using WeatherData.Data;
+using Microsoft.EntityFrameworkCore;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
+
+// Koppla ihop DI-containern med vår anslutningssträng
+// MÅSTE ligga före raden med var app = builder.Build();
+var connString = builder.Configuration.GetConnectionString("DefaultConnection")
+?? throw new InvalidOperationException("ConnectionString saknas!");
+builder.Services.AddDbContext<WeatherDataPointDbContext>(options =>
+options.UseSqlServer(connString));
 
 var app = builder.Build();
 
@@ -10,6 +23,8 @@ var app = builder.Build();
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
+    app.UseSwagger();
+    app.UseSwaggerUI();
 }
 
 app.UseHttpsRedirection();
@@ -32,6 +47,19 @@ app.MapGet("/weatherforecast", () =>
     return forecast;
 })
 .WithName("GetWeatherForecast");
+
+// Enkel GET-endpoint med Minimal API
+app.MapGet("/api/status", () =>
+{
+    return Results.Ok(new
+    {
+        Service = "FailSafe Rentals API",
+        Version = "1.0 (.NET 11)",
+        Status = "Online"
+    });
+});
+
+
 
 app.Run();
 

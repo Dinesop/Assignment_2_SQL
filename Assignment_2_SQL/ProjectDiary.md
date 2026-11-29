@@ -24,3 +24,13 @@ Messy day with a lot going on. I got some stuff done, with the API setup... and 
 
 ## 25/11 
 Fixed the duplicate issue and added a way to clear the database. 
+Trying to get the API weather up and running.
+
+## 27/11
+Had a high fever yesterday so didn't get much done, got some of the spectre console prepped and kind of setup but didn't get it to work. 
+Managed that today though. I then managed to break my SQL database table, I deleted it and couldn't get it back, and couldn't be bothered to figure out how to fix it so made a new solution in VS. 
+I talked to Stig and by deleting the whole database, not just the table, I got the table back and are back in the old VS solution again.
+
+## 28/11
+Started tackling the API, and it works with the appsetting.json and UserSecrets but when changing the connectionstring I do not get an error. 
+Also setting up Azure. 
