@@ -16,7 +16,7 @@ partial class WeatherDataPointDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261127190043_newSetup2";
+    public override string LastMigrationId => "20261130110711_UpdatedModelBuilder";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -37,14 +37,16 @@ partial class WeatherDataPointDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("DataSource")
                     .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    .HasMaxLength(50)
+                    .HasColumnType("nvarchar(50)");
 
                 b.Property<double>("Humidity")
                     .HasColumnType("float");
 
                 b.Property<string>("StationName")
                     .IsRequired()
-                    .HasColumnType("nvarchar(max)");
+                    .HasMaxLength(100)
+                    .HasColumnType("nvarchar(100)");
 
                 b.Property<double>("Temperature")
                     .HasColumnType("float");
@@ -53,6 +55,12 @@ partial class WeatherDataPointDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("datetime2");
 
                 b.HasKey("Id");
+
+                b.HasIndex("Id")
+                    .IsUnique();
+
+                b.HasIndex("StationName", "Timestamp")
+                    .IsUnique();
 
                 b.ToTable("WeatherDataPoints");
             });

@@ -28,7 +28,7 @@ namespace WeatherData.ConsoleApp
                 {
                     case "Import Historical Data":
                         CsvDataImporter importer = new CsvDataImporter(_db);
-                        importer.ImportFromCsvFile("weather_data.csv");
+                        await importer.ImportFromCsvFileAsync("weather_data.csv");
                         break;
 
                     case "Live Weather API":

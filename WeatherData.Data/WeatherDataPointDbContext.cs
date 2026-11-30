@@ -25,10 +25,23 @@ namespace WeatherData.Data
         {
             //optionsBuilder.UseSqlServer(@"Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=FailSafeWeatherData;Integrated Security=True;Connect Timeout=30;Encrypt=True;Trust Server Certificate=False;Application Intent=ReadWrite;Multi Subnet Failover=False;Command Timeout=30");
             var config = new ConfigurationBuilder()
-                .AddJsonFile("appsettings.json", optional: true)
+                .AddJsonFile("appsettings.json", optional: false)
+                .AddUserSecrets<WeatherDataPointDbContext>(optional: true)
                 .Build();
 
             optionsBuilder.UseSqlServer(config.GetConnectionString("DefaultConnection"));
+        }
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            modelBuilder.Entity<WeatherDataPoint>()
+                .HasIndex(v => v.Id)
+                .IsUnique();
+
+            modelBuilder.Entity<WeatherDataPoint>()
+                .HasIndex(v => new { v.StationName, v.Timestamp })
+                .IsUnique();
+
+
         }
     }
 }

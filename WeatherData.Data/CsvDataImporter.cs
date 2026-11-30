@@ -9,7 +9,7 @@ namespace WeatherData.Data
 {
     public class CsvDataImporter(WeatherDataPointDbContext _db)
     {
-        public void ImportFromCsvFile(string filePath)
+        public async Task ImportFromCsvFileAsync(string filePath)
         {
             // Read the file
             string[] lines = Array.Empty<string>();
@@ -145,7 +145,7 @@ namespace WeatherData.Data
             }
 
             _db.WeatherDataPoints.AddRange(weatherDataPoints);
-            _db.SaveChanges();
+            await _db.SaveChangesAsync();
 
             Console.WriteLine();
             Console.WriteLine($"Import klar! Godkända: {weatherDataPoints.Count} | Avvisade: {errors.Count}");
